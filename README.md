@@ -2,7 +2,25 @@
 
 > 这个圣诞，把软乎乎穿在身上。
 
-**在线体验：** [https://wangxingyesuper-afk.github.io/fluffy-christmas/](https://wangxingyesuper-afk.github.io/fluffy-christmas/)
+**车机全屏壁纸（当前首页）：** [https://wangxingyesuper-afk.github.io/fluffy-christmas/](https://wangxingyesuper-afk.github.io/fluffy-christmas/)  
+**原互动体验（已挪到旁边）：** [https://wangxingyesuper-afk.github.io/fluffy-christmas/experience.html](https://wangxingyesuper-afk.github.io/fluffy-christmas/experience.html)
+
+## 现在的主页：车机全屏壁纸
+
+按反馈改成极简壁纸模式：**打开就是用户上传的原视频铺满整个屏幕**，没有文字、按钮、冬装叠加、雪花、贺卡或分享弹窗，也不放声音；静音自动循环播放，隐藏光标，并尝试申请 Screen Wake Lock 防止车机熄屏。
+
+- 页面铺满方式：`width: 100vw; height: 100vh/100dvh; object-fit: cover`，横屏 16:9 车机屏幕刚好满屏。
+- 想在超宽屏上完整看到画面（两侧留黑），在地址后加 `?fit=contain` 即可，默认是 `cover` 铺满。
+- 视频地址保持原片：`https://wangxingyesuper-afk.github.io/fluffy-christmas/media/fluffy-dance.mp4`，未二次压缩、未加层。
+- 原片实际分辨率是 **1550 × 872、17.472 秒、H.264、可变帧率（r_frame_rate 60/1，平均约 27.24fps）、约 7.3 Mbps**。它本身不是原生 8K；8K（7680×4320）只能做放大导出，不会增加原片没有的细节，且很多车机不能解码 8K。当前首页默认使用未改动的原片，是最稳的车机播放版本。
+- 已另外导出一份 **7680 × 4320 的 8K 放大版**（HEVC/hvc1、约 12.7 Mbps、27.6 MB、17.408 秒，Lanczos 放大 + 轻微锐化，原片音轨直接拷贝）。在地址后加 `?quality=8k` 即可让壁纸页尝试加载它；如果车机/浏览器解不了 HEVC 8K，会自动退回 1550×872 原片。也可以直接访问 `media/fluffy-dance-8k.mp4`。
+- 如果车机浏览器第一次拦截带声音/自动播放，会显示一个「轻点播放」按钮；轻点一次后自动消失并保持循环。原声关闭（静音），不打扰驾驶。
+
+原来的互动体验并没有删除，只是挪到了 `/experience.html`，下面的说明针对那个页面。
+
+---
+
+## 互动版（归档）
 
 这是「Aurora Wishes · 极光星愿」之后，为上传的两只小毛团素材专门做的第二条在线体验。它保留了原片的舞步、画面质感和**原片原声**，用浏览器里的实时 Canvas 追踪把两只玩偶换上毛茸茸的圣诞冬装，再放进一个会下雪的互动舞台里。
 
@@ -68,7 +86,8 @@ npm run deploy
 ## 项目结构
 
 ```text
-index.html                 页面、弹窗与无障碍语义
+index.html                 车机纯壁纸模式（全屏原视频，无 UI）
+experience.html            原互动版（已归档到 /experience.html）
 src/
   main.js                  页面状态、灯串、原声、雪、贺卡、分享与拍立得编排
   style.css                奶油纸感设计系统、响应式与动效
